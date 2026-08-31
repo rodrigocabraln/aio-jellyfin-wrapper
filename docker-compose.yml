@@ -1,0 +1,24 @@
+# Pinned so the image name does not depend on what the checkout directory is called.
+name: aio-jellyfin-wrapper
+
+services:
+  aio-jellyfin-wrapper:
+    build: .
+    restart: unless-stopped
+    # ./data is owned by the host user, so the container runs as that user too.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${PORT:-8098}:${PORT:-8098}"
+    environment:
+      AIOSTREAMS_MANIFEST_URL: "${AIOSTREAMS_MANIFEST_URL}"
+      METADATA_MANIFEST_URL: "${METADATA_MANIFEST_URL:-https://v3-cinemeta.strem.io/manifest.json}"
+      JELLYFIN_USERNAME: "${JELLYFIN_USERNAME}"
+      JELLYFIN_PASSWORD: "${JELLYFIN_PASSWORD}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      RAM_RESPONSE_TTL: "${RAM_RESPONSE_TTL:-60}"
+      RAM_RESPONSE_MAX_ENTRIES: "${RAM_RESPONSE_MAX_ENTRIES:-256}"
+      PORT: "${PORT:-8098}"
+    volumes:
+      - ./data:/data

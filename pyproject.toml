@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aio-jellyfin-wrapper"
+version = "0.1.0"
+description = "Lightweight AIOStreams to Jellyfin compatibility wrapper"
+requires-python = ">=3.13"
+dependencies = ["aiohttp>=3.11,<4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.25"]
+
+[project.scripts]
+aio-jellyfin-wrapper = "aio_jellyfin_wrapper.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
